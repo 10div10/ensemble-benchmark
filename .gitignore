@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.env
+mlruns/
+models/*.joblib
+data/*.csv
+*.tar
+.DS_Store
+results/*.csv
+catboost_info/
+mlflow.db

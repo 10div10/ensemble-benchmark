@@ -1,0 +1,15 @@
+scikit-learn
+xgboost
+lightgbm
+catboost
+pandas
+numpy
+mlflow
+fastapi
+uvicorn
+pydantic
+joblib
+pyyaml
+pytest
+matplotlib
+seaborn

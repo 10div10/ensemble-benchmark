@@ -1,0 +1,90 @@
+datasets:
+  - name: wine_quality
+    source: uci
+    url: "https://archive.ics.uci.edu/ml/machine-learning-databases/wine-quality/winequality-red.csv"
+    target: quality
+    task: classification
+    separator: ";"
+
+  - name: credit_fraud
+    source: local
+    path: "data/credit_fraud.csv"
+    target: Class
+    task: classification
+    imbalanced: true
+
+  - name: adult_income
+    source: uci
+    url: "https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data"
+    target: income
+    task: classification
+    has_categorical: true
+
+algorithms:
+  - name: logistic_regression
+    type: baseline
+    module: sklearn.linear_model
+    class: LogisticRegression
+    params:
+      max_iter: 1000
+
+  - name: decision_tree
+    type: baseline
+    module: sklearn.tree
+    class: DecisionTreeClassifier
+    params:
+      max_depth: 10
+
+  - name: random_forest
+    type: bagging
+    module: sklearn.ensemble
+    class: RandomForestClassifier
+    params:
+      n_estimators: 200
+      max_depth: 12
+      n_jobs: -1
+
+  - name: adaboost
+    type: boosting
+    module: sklearn.ensemble
+    class: AdaBoostClassifier
+    params:
+      n_estimators: 100
+
+  - name: xgboost
+    type: boosting
+    module: xgboost
+    class: XGBClassifier
+    params:
+      n_estimators: 300
+      max_depth: 6
+      learning_rate: 0.1
+      eval_metric: logloss
+
+  - name: lightgbm
+    type: boosting
+    module: lightgbm
+    class: LGBMClassifier
+    params:
+      n_estimators: 300
+      max_depth: -1
+      learning_rate: 0.1
+      verbosity: -1
+
+  - name: catboost
+    type: boosting
+    module: catboost
+    class: CatBoostClassifier
+    params:
+      iterations: 300
+      depth: 6
+      learning_rate: 0.1
+      verbose: false
+
+evaluation:
+  metrics: [accuracy, f1, roc_auc, precision, recall]
+  cv_folds: 5
+  test_size: 0.2
+  random_state: 42
+  track_training_time: true
+  track_inference_latency: true
